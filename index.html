@@ -1,4 +1,3 @@
-Вставляй этот код в свой файл index html. Не забудь заменить ссылку на свою в JavaScript-функции. После обновления на GitHub нажми любую кнопку номинации для проверки.
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,106 +5,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adekvat Awards 2026</title>
     <style>
-        :root {
-            --bg: #0f1014;
-            --card: #181a20;
-            --accent: #5865f2;
-            --text: #f2f3f5;
-            --muted: #949ba4;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 32px 16px; line-height: 1.5; }
-        .container { max-width: 800px; margin: 0 auto; }
-        header { text-align: center; margin-bottom: 48px; }
-        h1 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 8px; }
-        .nominations { display: flex; flex-direction: column; gap: 24px; }
-        .card { background: var(--card); padding: 24px; border-radius: 12px; border: 1px solid #2b2d31; }
-        .card h2 { margin-bottom: 16px; font-size: 1.4rem; }
-        .nominees-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
-        .nominee-btn { background: #22242c; color: var(--text); padding: 12px; border-radius: 6px; border: 1px solid transparent; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
-        .nominee-btn:hover { border-color: var(--accent); background: #2a2d37; }
-        .nominee-btn:active { transform: scale(0.98); }
-        footer { margin-top: 64px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+        body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; padding: 20px; }
+        .container { width: 100%; max-width: 500px; }
+        .step { display: none; }
+        .step.active { display: block; }
+        h2 { border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .btn { display: block; width: 100%; background: #1f1f1f; border: 1px solid #333; color: white; padding: 15px; margin-top: 10px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 16px; }
+        .btn:hover { background: #2f2f2f; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Adekvat Awards</h1>
-            <p>Ежегодная премия участников. Жми на номинанта, чтобы отдать голос</p>
-        </header>
 
-        <section class="nominations">
-            <div class="card">
-                <h2>Король завозов</h2>
-                <div class="nominees-grid">
-                    <button class="nominee-btn" onclick="vote('Король завозов', '@Участник_1')">@Участник_1</button>
-                    <button class="nominee-btn" onclick="vote('Король завозов', '@Участник_2')">@Участник_2</button>
-                    <button class="nominee-btn" onclick="vote('Король завозов', '@Участник_3')">@Участник_3</button>
-                </div>
-            </div>
+<div class="container">
+    <h1>ADEKVAT AWARDS</h1>
 
-            <div class="card">
-                <h2>Король сообщений</h2>
-                <div class="nominees-grid">
-                    <button class="nominee-btn" onclick="vote('Король сообщений', '@Участник_1')">@Участник_1</button>
-                    <button class="nominee-btn" onclick="vote('Король сообщений', '@Участник_2')">@Участник_2</button>
-                    <button class="nominee-btn" onclick="vote('Король сообщений', '@Участник_3')">@Участник_3</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Король войсов</h2>
-                <div class="nominees-grid">
-                    <button class="nominee-btn" onclick="vote('Король войсов', '@Участник_1')">@Участник_1</button>
-                    <button class="nominee-btn" onclick="vote('Король войсов', '@Участник_2')">@Участник_2</button>
-                    <button class="nominee-btn" onclick="vote('Король войсов', '@Участник_3')">@Участник_3</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Мем года</h2>
-                <div class="nominees-grid">
-                    <button class="nominee-btn" onclick="vote('Мем года', '@Участник_1')">@Участник_1</button>
-                    <button class="nominee-btn" onclick="vote('Мем года', '@Участник_2')">@Участник_2</button>
-                    <button class="nominee-btn" onclick="vote('Мем года', '@Участник_3')">@Участник_3</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Адекват Кинг</h2>
-                <div class="nominees-grid">
-                    <button class="nominee-btn" onclick="vote('Адекват Кинг', '@Участник_1')">@Участник_1</button>
-                    <button class="nominee-btn" onclick="vote('Адекват Кинг', '@Участник_2')">@Участник_2</button>
-                    <button class="nominee-btn" onclick="vote('Адекват Кинг', '@Участник_3')">@Участник_3</button>
-                </div>
-            </div>
-        </section>
-
-        <footer>Adekvat Server © 2026</footer>
+    <!-- Король завозов -->
+    <div class="step active" id="step-1">
+        <h2>Короля завозов</h2>
+        <button class="btn" onclick="vote('Король завозов', '@Участник_1', 1)">@Участник_1</button>
+        <button class="btn" onclick="vote('Король завозов', '@Участник_2', 1)">@Участник_2</button>
+        <button class="btn" onclick="vote('Король завозов', '@Участник_3', 1)">@Участник_3</button>
     </div>
 
-    <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4Xx8BXL_C70mdSUXeurC-xETtYPEwK-K0_yrnjvAMtGoVJcDZ8_tc-_IQin8InRlAVA/exec';
+    <!-- Король сообщений -->
+    <div class="step" id="step-2">
+        <h2>Король сообщений</h2>
+        <button class="btn" onclick="vote('Король сообщений', '@Участник_1', 2)">@Участник_1</button>
+        <button class="btn" onclick="vote('Король сообщений', '@Участник_2', 2)">@Участник_2</button>
+        <button class="btn" onclick="vote('Король сообщений', '@Участник_3', 2)">@Участник_3</button>
+    </div>
 
-        async function vote(category, candidate) {
-            try {
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ category, candidate })
-                });
-                const result = await response.json();
-                if (result.status === 'success') {
-                    alert('Голос принят!');
-                } else {
-                    alert('Ошибка отправки: ' + result.error);
-                }
-            } catch (error) {
-                alert('Не удалось отправить голос. Проверь сеть.');
+    <!-- Король войсов -->
+    <div class="step" id="step-3">
+        <h2>Король войсов</h2>
+        <button class="btn" onclick="vote('Король войсов', '@Участник_1', 3)">@Участник_1</button>
+        <button class="btn" onclick="vote('Король войсов', '@Участник_2', 3)">@Участник_2</button>
+        <button class="btn" onclick="vote('Король войсов', '@Участник_3', 3)">@Участник_3</button>
+    </div>
+
+    <!-- Мем года -->
+    <div class="step" id="step-4">
+        <h2>Мем года</h2>
+        <button class="btn" onclick="vote('Мем года', '@Участник_1', 4)">@Участник_1</button>
+        <button class="btn" onclick="vote('Мем года', '@Участник_2', 4)">@Участник_2</button>
+        <button class="btn" onclick="vote('Мем года', '@Участник_3', 4)">@Участник_3</button>
+    </div>
+
+    <!-- Адекват Кинг -->
+    <div class="step" id="step-5">
+        <h2>Адекват Кинг</h2>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_1', 5)">@Участник_1</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_2', 5)">@Участник_2</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_3', 5)">@Участник_3</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_4', 5)">@Участник_4</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_5', 5)">@Участник_5</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_6', 5)">@Участник_6</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_7', 5)">@Участник_7</button>
+        <button class="btn" onclick="vote('Адекват Кинг', '@Участник_8', 5)">@Участник_8</button>
+    </div>
+
+    <!-- Финал -->
+    <div class="step" id="step-6">
+        <h2>Голосование завершено!</h2>
+        <p>Спасибо за участие.</p>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby8G7QmtRnotB9NbHjSHOnvyKKqh32Z1PJKLdG2KH1LFuDCN6P7x0LYCtHILgGmfxFApg/exec';
+
+    function vote(category, candidate, currentStep) {
+        const formData = new FormData();
+        formData.append('Категория', category);
+        formData.append('Кандидат', candidate);
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: formData
+        }).then(() => {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            const nextStep = currentStep + 1;
+            const nextEl = document.getElementById(`step-${nextStep}`);
+            if (nextEl) {
+                nextEl.classList.add('active');
             }
-        }
-    </script>
+        }).catch(err => {
+            console.error(err);
+            alert('Ошибка при отправке голоса');
+        });
+    }
+</script>
+
 </body>
 </html>
 
