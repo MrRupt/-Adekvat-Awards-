@@ -1,3 +1,4 @@
+Вставляй этот код в свой файл index html. Не забудь заменить ссылку на свою в JavaScript-функции. После обновления на GitHub нажми любую кнопку номинации для проверки.
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -20,12 +21,10 @@
         .nominations { display: flex; flex-direction: column; gap: 24px; }
         .card { background: var(--card); padding: 24px; border-radius: 12px; border: 1px solid #2b2d31; }
         .card h2 { margin-bottom: 16px; font-size: 1.4rem; }
-        .nominees-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-        .nominee { background: #22242c; padding: 12px; border-radius: 6px; text-align: center; color: var(--text); display: flex; flex-direction: column; gap: 8px; }
-        .nominee span { font-weight: 600; color: var(--text); }
-        .vote-btn { background: var(--accent); color: #fff; border: none; padding: 8px 12px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
-        .vote-btn:hover { opacity: 0.9; }
-        .vote-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .nominees-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+        .nominee-btn { background: #22242c; color: var(--text); padding: 12px; border-radius: 6px; border: 1px solid transparent; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        .nominee-btn:hover { border-color: var(--accent); background: #2a2d37; }
+        .nominee-btn:active { transform: scale(0.98); }
         footer { margin-top: 64px; text-align: center; color: var(--muted); font-size: 0.85rem; }
     </style>
 </head>
@@ -33,67 +32,52 @@
     <div class="container">
         <header>
             <h1>Adekvat Awards</h1>
-            <p>Ежегодная премия участников</p>
+            <p>Ежегодная премия участников. Жми на номинанта, чтобы отдать голос</p>
         </header>
 
         <section class="nominations">
             <div class="card">
                 <h2>Король завозов</h2>
                 <div class="nominees-grid">
-                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_1')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_2')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_3')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_4')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_5')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_6')">Голосовать</button></div>
+                    <button class="nominee-btn" onclick="vote('Король завозов', '@Участник_1')">@Участник_1</button>
+                    <button class="nominee-btn" onclick="vote('Король завозов', '@Участник_2')">@Участник_2</button>
+                    <button class="nominee-btn" onclick="vote('Король завозов', '@Участник_3')">@Участник_3</button>
                 </div>
             </div>
 
             <div class="card">
                 <h2>Король сообщений</h2>
                 <div class="nominees-grid">
-                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_1')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_2')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_3')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_4')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_5')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_6')">Голосовать</button></div>
+                    <button class="nominee-btn" onclick="vote('Король сообщений', '@Участник_1')">@Участник_1</button>
+                    <button class="nominee-btn" onclick="vote('Король сообщений', '@Участник_2')">@Участник_2</button>
+                    <button class="nominee-btn" onclick="vote('Король сообщений', '@Участник_3')">@Участник_3</button>
                 </div>
             </div>
 
             <div class="card">
                 <h2>Король войсов</h2>
                 <div class="nominees-grid">
-                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_1')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_2')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_3')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_4')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_5')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_6')">Голосовать</button></div>
+                    <button class="nominee-btn" onclick="vote('Король войсов', '@Участник_1')">@Участник_1</button>
+                    <button class="nominee-btn" onclick="vote('Король войсов', '@Участник_2')">@Участник_2</button>
+                    <button class="nominee-btn" onclick="vote('Король войсов', '@Участник_3')">@Участник_3</button>
                 </div>
             </div>
 
             <div class="card">
                 <h2>Мем года</h2>
                 <div class="nominees-grid">
-                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_1')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_2')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_3')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_4')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_5')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_6')">Голосовать</button></div>
+                    <button class="nominee-btn" onclick="vote('Мем года', '@Участник_1')">@Участник_1</button>
+                    <button class="nominee-btn" onclick="vote('Мем года', '@Участник_2')">@Участник_2</button>
+                    <button class="nominee-btn" onclick="vote('Мем года', '@Участник_3')">@Участник_3</button>
                 </div>
             </div>
 
             <div class="card">
                 <h2>Адекват Кинг</h2>
                 <div class="nominees-grid">
-                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_1')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_2')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_3')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_4')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_5')">Голосовать</button></div>
-                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_6')">Голосовать</button></div>
+                    <button class="nominee-btn" onclick="vote('Адекват Кинг', '@Участник_1')">@Участник_1</button>
+                    <button class="nominee-btn" onclick="vote('Адекват Кинг', '@Участник_2')">@Участник_2</button>
+                    <button class="nominee-btn" onclick="vote('Адекват Кинг', '@Участник_3')">@Участник_3</button>
                 </div>
             </div>
         </section>
@@ -102,28 +86,26 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMM4XNWZL0w9qviQqB-eJcxkYmM-lmDDSBh6sDO97eW9QgYHQxP3p4i3y3i6xSjwVZ0w/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4Xx8BXL_C70mdSUXeurC-xETtYPEwK-K0_yrnjvAMtGoVJcDZ8_tc-_IQin8InRlAVA/exec';
 
-        async function submitVote(btn, category, candidate) {
-            btn.disabled = true;
-            btn.textContent = 'Отправка...';
-
+        async function vote(category, candidate) {
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ category, candidate })
                 });
-
-                await response.json();
-                btn.textContent = 'Принято!';
+                const result = await response.json();
+                if (result.status === 'success') {
+                    alert('Голос принят!');
+                } else {
+                    alert('Ошибка отправки: ' + result.error);
+                }
             } catch (error) {
-                console.error(error);
-                btn.disabled = false;
-                btn.textContent = 'Голосовать';
-                alert('Ошибка отправки, попробуй еще раз.');
+                alert('Не удалось отправить голос. Проверь сеть.');
             }
         }
     </script>
 </body>
 </html>
+
