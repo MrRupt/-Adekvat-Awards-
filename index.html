@@ -1,87 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adekvat Awards — Итоги года</title>
-  <style>
-    :root {
-      --bg: #0f1014;
-      --card: #181a20;
-      --accent: #5865f2;
-      --gold: #f1c40f;
-      --text: #f2f3f5;
-      --muted: #949ba4;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adekvat Awards 2026</title>
+    <style>
+        :root {
+            --bg: #0f1014;
+            --card: #181a20;
+            --accent: #5865f2;
+            --text: #f2f3f5;
+            --muted: #949ba4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 32px 16px; line-height: 1.5; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 48px; }
+        h1 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 8px; }
+        .nominations { display: flex; flex-direction: column; gap: 24px; }
+        .card { background: var(--card); padding: 24px; border-radius: 12px; border: 1px solid #2b2d31; }
+        .card h2 { margin-bottom: 16px; font-size: 1.4rem; }
+        .nominees-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .nominee { background: #22242c; padding: 12px; border-radius: 6px; text-align: center; color: var(--text); display: flex; flex-direction: column; gap: 8px; }
+        .nominee span { font-weight: 600; color: var(--text); }
+        .vote-btn { background: var(--accent); color: #fff; border: none; padding: 8px 12px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+        .vote-btn:hover { opacity: 0.9; }
+        .vote-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        footer { margin-top: 64px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Adekvat Awards</h1>
+            <p>Ежегодная премия участников</p>
+        </header>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        <section class="nominations">
+            <div class="card">
+                <h2>Король завозов</h2>
+                <div class="nominees-grid">
+                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_1')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_2')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_3')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_4')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_5')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Король завозов', '@Участник_6')">Голосовать</button></div>
+                </div>
+            </div>
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 64px;
-    }
+            <div class="card">
+                <h2>Король сообщений</h2>
+                <div class="nominees-grid">
+                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_1')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_2')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_3')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_4')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_5')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Король сообщений', '@Участник_6')">Голосовать</button></div>
+                </div>
+            </div>
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+            <div class="card">
+                <h2>Король войсов</h2>
+                <div class="nominees-grid">
+                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_1')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_2')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_3')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_4')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_5')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Король войсов', '@Участник_6')">Голосовать</button></div>
+                </div>
+            </div>
 
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
+            <div class="card">
+                <h2>Мем года</h2>
+                <div class="nominees-grid">
+                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_1')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_2')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_3')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_4')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_5')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Мем года', '@Участник_6')">Голосовать</button></div>
+                </div>
+            </div>
 
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--gold);
-    }
+            <div class="card">
+                <h2>Адекват Кинг</h2>
+                <div class="nominees-grid">
+                    <div class="nominee"><span>@Участник_1</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_1')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_2</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_2')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_3</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_3')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_4</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_4')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_5</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_5')">Голосовать</button></div>
+                    <div class="nominee"><span>@Участник_6</span><button class="vote-btn" onclick="submitVote(this, 'Адекват Кинг', '@Участник_6')">Голосовать</button></div>
+                </div>
+            </div>
+        </section>
 
-    header p {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
+        <footer>Adekvat Server © 2026</footer>
+    </div>
 
-    .nominations {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMM4XNWZL0w9qviQqB-eJcxkYmM-lmDDSBh6sDO97eW9QgYHQxP3p4i3y3i6xSjwVZ0w/exec';
 
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+        async function submitVote(btn, category, candidate) {
+            btn.disabled = true;
+            btn.textContent = 'Отправка...';
 
-    .card h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ category, candidate })
+                });
 
-    .desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-    }
-
-    .nominee {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1
+                await response.json();
+                btn.textContent = 'Принято!';
+            } catch (error) {
+                console.error(error);
+                btn.disabled = false;
+                btn.textContent = 'Голосовать';
+                alert('Ошибка отправки, попробуй еще раз.');
+            }
+        }
+    </script>
+</body>
+</html>
