@@ -1,148 +1,188 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adekvat Awards — Итоги года</title>
-  <style>
-    :root {
-      --bg: #0f1014;
-      --card: #181a20;
-      --accent: #5865f2;
-      --gold: #f1c40f;
-      --text: #f2f3f5;
-      --muted: #949ba4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 64px;
-    }
-    .container { max-width: 960px; margin: 0 auto; }
-    header {
-      text-align: center;
-      padding: 40px 16px 32px;
-      border-bottom: 1px solid #2b2d31;
-      margin-bottom: 32px;
-    }
-    header h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #fff, #b9bbbe);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    header p { color: var(--muted); margin-top: 8px; font-size: 1.05rem; }
-    .nominations {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid #2b2d31;
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .card h2 {
-      font-size: 1.2rem;
-      color: #fff;
-      border-left: 3px solid var(--accent);
-      padding-left: 10px;
-    }
-    .desc { color: var(--muted); font-size: 0.9rem; }
-    .nominee {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #22242c;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .nominee.winner {
-      border: 1px solid #gold;
-      background: rgba(241, 196, 15, 0.12);
-    }
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #111;
-      background: var(--gold);
-      padding: 2px 8px;
-      border-radius: 99px;
-      text-transform: uppercase;
-    }
-    .vote-btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 12px 24px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-      transition: opacity 0.2s;
-    }
-    .vote-btn:hover { opacity: 0.85; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 48px;
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adekvat Awards — Итоги года</title>
+    <style>
+        :root {
+            --bg: #0f1014;
+            --card: #181a20;
+            --accent: #5865f2;
+            --gold: #f1c40f;
+            --text: #f2f3f5;
+            --muted: #949ba4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 24px 16px 64px;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 40px 16px 32px;
+            border-bottom: 1px solid #2b2d31;
+            margin-bottom: 32px;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, #b9bbbe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p { color: var(--muted); margin-top: 8px; font-size: 1.05rem; }
+
+        .nominations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #2b2d31;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: #fff;
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .desc { color: var(--muted); font-size: 0.95rem; }
+
+        .nominee {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #22242c;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nominee.winner {
+            border: 1px solid #gold;
+            background: rgba(241, 196, 15, 0.12);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #111;
+            background: var(--gold);
+            padding: 2px 8px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+
+        .vote-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 24px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .vote-btn:hover { opacity: 0.85; }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 48px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Adekvat Awards 2026</h1>
-      <p>Ежегодная премия участников Discord-сервера Adekvat Server</p>
-      <a class="vote-btn" href="#" target="_blank">Голосовать</a>
-    </header>
+    <div class="container">
+        <header>
+            <h1>Adekvat Awards 2026</h1>
+            <p>Ежегодная премия участников Discord-сервера Adekvat Server</p>
+            <a href="#" class="vote-btn" target="_blank">Голосовать</a>
+        </header>
 
-    <main class="nominations">
-      <section class="card">
-        <h2>Король войса</h2>
-        <p class="desc">Тот, кто просидел в голосовых каналах больше всех за год.</p>
-        <div class="nominee winner">
-          <span>@Ник_Победителя</span>
-          <span class="badge">Победитель</span>
-        </div>
-        <div class="nominee"><span>@Ник_Номинанта_2</span></div>
-        <div class="nominee"><span>@Ник_Номинанта_3</span></div>
-      </section>
+        <main class="nominations">
+            <section class="card">
+                <h2>Король завозов</h2>
+                <p class="desc">Тот, кто просидел в голосовых каналах больше всех звуков.</p>
+                <div class="nominee winner">
+                    <span>@Ник_Победителя</span>
+                    <span class="badge">Победитель</span>
+                </div>
+                <div class="nominee"><span>@Ник_Номинанта_2</span></div>
+                <div class="nominee"><span>@Ник_Номинанта_3</span></div>
+            </section>
 
-      <section class="card">
-        <h2>Генератор идей</h2>
-        <p class="desc">За самые крутые и движовые идеи для сервера.</p>
-        <div class="nominee winner">
-          <span>@Ник_Победителя</span>
-          <span class="badge">Победитель</span>
-        </div>
-        <div class="nominee"><span>@Ник_Номинанта_2</span></div>
-        <div class="nominee"><span>@Ник_Номинанта_3</span></div>
-      </section>
+            <section class="card">
+                <h2>Король сообщений</h2>
+                <p class="desc">Самый активный участник чатов.</p>
+                <div class="nominee winner">
+                    <span>@Ник_Победителя</span>
+                    <span class="badge">Победитель</span>
+                </div>
+                <div class="nominee"><span>@Ник_Номинанта_2</span></div>
+                <div class="nominee"><span>@Ник_Номинанта_3</span></div>
+            </section>
 
-      <section class="card">
-        <h2>Мем года</h2>
-        <p class="desc">Человек, подаривший серверу лучшие локальные мемы.</p>
-        <div class="nominee"><span>@Ник_Номинанта_1</span></div>
-        <div class="nominee"><span>@Ник_Номинанта_2</span></div>
-        <div class="nominee"><span>@Ник_Номинанта_3</span></div>
-      </section>
-    </main>
+            <section class="card">
+                <h2>Король войсов</h2>
+                <p class="desc">Душа голосовых каналов и мастер общения.</p>
+                <div class="nominee winner">
+                    <span>@Ник_Победителя</span>
+                    <span class="badge">Победитель</span>
+                </div>
+                <div class="nominee"><span>@Ник_Номинанта_2</span></div>
+                <div class="nominee"><span>@Ник_Номинанта_3</span></div>
+            </section>
 
-    <footer>
-      Adekvat Server © 2026
-    </footer>
-  </div>
+            <section class="card">
+                <h2>Адекват Кинг</h2>
+                <p class="desc">Главный оплот адекватности и спокойствия на сервере.</p>
+                <div class="nominee winner">
+                    <span>@Ник_Победителя</span>
+                    <span class="badge">Победитель</span>
+                </div>
+                <div class="nominee"><span>@Ник_Номинанта_2</span></div>
+                <div class="nominee"><span>@Ник_Номинанта_3</span></div>
+            </section>
+
+            <section class="card">
+                <h2>Мем года</h2>
+                <p class="desc">Человек, подаривший серверу лучшие локальные мемы.</p>
+                <div class="nominee winner">
+                    <span>@Ник_Победителя</span>
+                    <span class="badge">Победитель</span>
+                </div>
+                <div class="nominee"><span>@Ник_Номинанта_2</span></div>
+                <div class="nominee"><span>@Ник_Номинанта_3</span></div>
+            </section>
+        </main>
+
+        <footer>
+            Adekvat Server © 2026
+        </footer>
+    </div>
 </body>
 </html>
